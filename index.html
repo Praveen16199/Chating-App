@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EvolveChat | Premium Random Video & Text Chat</title>
+    <meta name="description"
+        content="Connect instantly with strangers worldwide. Safe, anonymous, and encrypted video chat.">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <canvas id="bg-canvas"></canvas>
+
+    <div class="app-container">
+        <header>
+            <div class="logo">EVOLVECHAT</div>
+            <div class="header-actions">
+                <select class="lang-select">
+                    <option value="en">English</option>
+                    <option value="es">Español</option>
+                    <option value="fr">Français</option>
+                    <option value="hi">हिन्दी</option>
+                </select>
+                <button class="vip-btn" id="open-vip">Go VIP</button>
+            </div>
+        </header>
+
+        <main>
+            <!-- Landing Page -->
+            <section id="landing-page">
+                <div class="hero-text">
+                    <h1>Meet New People.</h1>
+                    <p>Experience the next generation of random chat.</p>
+                </div>
+
+                <div class="selection-card">
+                    <div class="selection-group">
+                        <label>I AM</label>
+                        <div class="options" id="gender-options">
+                            <button class="option-btn active" data-value="male">Male</button>
+                            <button class="option-btn" data-value="female">Female</button>
+                        </div>
+                    </div>
+
+                    <div class="selection-group">
+                        <label>MY AGE</label>
+                        <input type="number" id="age-input" placeholder="Enter age" min="18" max="99" value="21">
+                    </div>
+
+                    <div class="selection-group">
+                        <label>COUNTRY</label>
+                        <select id="country-select" class="lang-select"
+                            style="width: 100%; padding: 1rem; font-size: 1rem; border-radius: 1rem;">
+                            <option value="global">Global (Recommended)</option>
+                            <option value="us">United States</option>
+                            <option value="in">India</option>
+                            <option value="uk">United Kingdom</option>
+                            <option value="br">Brazil</option>
+                            <option value="ru">Russia</option>
+                        </select>
+                    </div>
+
+                    <div class="interests-group">
+                        <label>MY INTERESTS</label>
+                        <div class="interest-input-container">
+                            <input type="text" id="interest-input" placeholder="Type interest & press Enter">
+                        </div>
+                        <div class="interest-tags" id="interest-tags">
+                            <span class="interest-tag">#Music <i class="close-tag">&times;</i></span>
+                            <span class="interest-tag">#Gaming <i class="close-tag">&times;</i></span>
+                        </div>
+                    </div>
+
+                    <label class="terms-wrapper">
+                        <input type="checkbox" id="terms-cb">
+                        <span>I am 18+ and agree to the Terms & Privacy.</span>
+                    </label>
+
+                    <div class="action-buttons">
+                        <button class="btn-primary" id="start-video">
+                            Video Chat
+                        </button>
+                        <button class="btn-outline" id="start-text">
+                            Text Only
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chat Page -->
+            <section id="chat-page">
+                <div class="chat-page-header">
+                    <div class="stranger-info-container">
+                        <div class="stranger-info">Connecting...</div>
+                        <div class="matching-bar" id="matching-bar">
+                            <div class="matching-progress" id="matching-progress"></div>
+                        </div>
+                    </div>
+                    <button class="report-btn" id="report-peer">Report User</button>
+                </div>
+                <div class="chat-layout">
+                    <div class="video-section">
+                        <!-- AI Avatar for Text Mode or Video Simulation -->
+                        <div id="ai-avatar-container" class="ai-avatar-container">
+                            <img id="ai-persona-img" src="" alt="Stranger">
+                        </div>
+
+                        <video id="remote-video" class="remote-video" autoplay playsinline></video>
+
+                        <div class="chat-controls">
+                            <button class="control-btn" id="toggle-mic" title="Toggle Mic">Mic</button>
+                            <button class="control-btn" id="toggle-cam" title="Toggle Cam">Cam</button>
+                            <button class="control-btn danger" id="next-peer">Next</button>
+                            <button class="control-btn danger" id="stop-chat">Exit</button>
+                        </div>
+
+                        <div id="media-status" class="media-status">
+                            <span id="mic-status">Mic: ON</span>
+                            <span id="cam-status">Cam: ON</span>
+                        </div>
+
+                        <div class="local-video-container" id="local-video-parent">
+                            <video id="local-video" class="local-video" autoplay muted playsinline></video>
+                        </div>
+                    </div>
+
+                    <div class="chat-section">
+                        <div id="chat-messages" class="chat-messages">
+                            <div class="message system-msg">
+                                <b>System:</b> Welcome to EvolveChat! 256-bit SSL Encrypted.
+                            </div>
+                        </div>
+                        <div class="chat-input-area">
+                            <input type="text" id="chat-input" class="chat-input" placeholder="Type a message...">
+                            <button class="btn-primary" id="send-msg" style="padding: 0.75rem 1.5rem;">Send</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="footer-section">
+                <h4>EvolveChat</h4>
+                <p class="contact-info">
+                    Connect instantly with the world. <br><br>
+                    <b>Support:</b> support@evolvechat.com <br>
+                    <b>Billing:</b> billing@evolvechat.com <br>
+                    <b>Business:</b> business@evolvechat.com
+                </p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#" class="vip-link">VIP Membership</a></li>
+                    <li><a href="#">Safety & Security</a></li>
+                    <li><a href="#">Rules & Conduct</a></li>
+                    <li><a href="#">Help Center</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                    <li><a href="#">GDPR Compliance</a></li>
+                </ul>
+            </div>
+        </footer>
+    </div>
+
+    <!-- VIP Modal -->
+    <div class="modal-overlay" id="vip-modal">
+        <div class="vip-modal-card">
+            <button class="close-modal">&times;</button>
+            <div class="vip-badge-big">VIP</div>
+            <h2>Upgrade to Premium</h2>
+            <p>Get exclusive features and priority matching.</p>
+            <ul class="vip-features">
+                <li>✨ Gender Filtering</li>
+                <li>🚀 Priority Smart Matching</li>
+                <li>🚫 Ad-Free Experience</li>
+                <li>🌍 Select Country</li>
+                <li>💎 Exclusive Profile Badge</li>
+            </ul>
+            <button class="btn-primary" id="vip-start-btn" style="width: 100%;">Get VIP Started</button>
+        </div>
+    </div>
+
+    <!-- Rules Modal -->
+    <div class="modal-overlay" id="rules-modal">
+        <div class="vip-modal-card">
+            <button class="close-modal" id="close-rules">&times;</button>
+            <h2>Community Rules</h2>
+            <ul class="vip-features" style="font-size: 0.9rem;">
+                <li>🚫 No nudity or sexual content.</li>
+                <li>🚫 No harassment or bullying.</li>
+                <li>🚫 No spam or advertisements.</li>
+                <li>🚫 No hate speech or discrimination.</li>
+                <li>✅ Respect others and keep it friendly.</li>
+            </ul>
+            <button class="btn-primary" style="width: 100%;" id="accept-rules">I Understand</button>
+        </div>
+    </div>
+
+    <!-- Privacy Modal -->
+    <div class="modal-overlay" id="privacy-modal">
+        <div class="vip-modal-card" style="max-width: 600px; text-align: left;">
+            <button class="close-modal" id="close-privacy">&times;</button>
+            <h2 style="text-align: center;">Privacy Policy</h2>
+            <div
+                style="height: 300px; overflow-y: auto; margin: 1.5rem 0; font-size: 0.85rem; color: var(--text-muted); line-height: 1.6;">
+                <p><b>1. Data Collection:</b> EvolveChat does not store your video or text conversations on any server.
+                    All communication is Peer-to-Peer.</p><br>
+                <p><b>2. Security:</b> We use 256-bit SSL/TLS encryption for all signaling data.</p><br>
+                <p><b>3. Cookies:</b> We use essential cookies only to maintain your session and preferences.</p><br>
+                <p><b>4. Third Parties:</b> We do not sell or share your personal data with third parties.</p><br>
+                <p><b>5. Your Rights:</b> You have the right to request deletion of any session data stored locally on
+                    your device.</p>
+            </div>
+            <button class="btn-primary" style="width: 100%;" id="close-privacy-btn">Close</button>
+        </div>
+    </div>
+
+    <!-- PeerJS for WebRTC -->
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+    <script src="main.js"></script>
+</body>
+
+</html>
